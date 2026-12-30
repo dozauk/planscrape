@@ -68,10 +68,10 @@ Wealden (`src/scrapers/wealden.ts`)
 - Pages deploys only from `master`. A manual run on another branch still uploads the shared DB artifact.
 - GitHub disables scheduled workflows in public repos after 60 days without repo activity. Re-enable
   from the Actions tab.
+- The digest needs both `ANTHROPIC_API_KEY` and `CLASSIFICATION_PROMPT`, though it makes no API calls:
+  `isClassificationEnabled()` checks both, and without them the high/medium filter is silently skipped.
 - Windows: scrape 14 days, dashboard 30, digest 7, DB retention 90.
 
 ## Known issues (as of 2026-12-30; delete when fixed)
 
 - **Weekly Digest Email is disabled** (`disabled_inactivity`). Last run: 2026-08-17.
-- `weekly-digest.yml` passes `ANTHROPIC_API_KEY` but not `CLASSIFICATION_PROMPT`, so
-  `isClassificationEnabled()` is false and the digest includes every application, not just high/medium.
